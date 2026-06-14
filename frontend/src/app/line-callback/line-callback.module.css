@@ -1,0 +1,305 @@
+/* =========================
+   line-callback.module.css
+   - Pure selectors (เฉพาะ local class)
+   - Glassmorphism + Gradient + Animations
+   - รองรับ responsive และ reduced-motion
+   ========================= */
+
+/* ---------- PAGE SCOPE / THEME VARS (LOCAL) ---------- */
+.page {
+  /* ตัวแปรสี (ย้ายจาก :root มาอยู่ใน scope .page ให้เป็น local) */
+  --bg1: #11e233;         /* sky-500 */
+  --bg2: #ffffff;         /* cyan-400 */
+  --card: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.18);
+  --text: #e5f6ff;
+  --muted: #ffffff;
+  --accent: #34d399;      /* emerald-400 */
+  --danger: #f87171;      /* red-400 */
+  --line: #06C755;        /* LINE green */
+
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Prompt', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: #0f172a; /* fallback เมื่อไม่มี gradient */
+}
+
+/* ใช้แทน * { box-sizing: border-box } เพื่อคงความ pure */
+.page * {
+  box-sizing: border-box;
+}
+
+/* ---------- BACKGROUND LAYERS ---------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1200px 600px at 10% 20%, rgba(255, 255, 255, 0.18), transparent),
+    radial-gradient(1000px 500px at 90% 80%, rgba(255, 255, 255, 0.12), transparent),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  filter: saturate(1.08);
+  animation: floatBg 16s ease-in-out infinite alternate;
+}
+
+/* ---------- CARD ---------- */
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px 28px 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+  z-index: 1;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* โลโก้ LINE (กรอบ) */
+.logoWrap {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(6, 199, 85, 0.12);
+  border: 1px solid rgba(6, 199, 85, 0.25);
+  margin-bottom: 6px;
+  transform: translateY(2px);
+  animation: popIn .4s ease both;
+}
+
+.logoWrap svg {
+  width: 42px;
+  height: 42px;
+}
+
+/* ภายใน SVG */
+.lineBubble { fill: var(--line); opacity: .9; }
+.lineText { fill: white; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: -2px;
+}
+
+/* ---------- CONTENT ---------- */
+.content {
+  margin-top: 16px;
+  padding: 10px 4px 2px;
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+}
+
+/* กล่องสถานะกลาง */
+.centerBox {
+  width: 100%;
+  text-align: center;
+  padding-inline: 8px;
+}
+
+/* ---------- LOADING ---------- */
+.spinner {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: white;
+  animation: spin 1s linear infinite, pulse .9s ease-in-out infinite alternate;
+}
+
+/* ---------- STATUS TEXT ---------- */
+.statusText {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.tip,
+.helpText {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- SUCCESS / ERROR MARK ---------- */
+.successMark,
+.errorMark {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.successMark {
+  background: rgba(52, 211, 153, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  animation: fadeUp .35s ease both;
+}
+
+.successMark svg {
+  width: 34px;
+  height: 34px;
+  stroke: white;
+  stroke-width: 3.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60 0;
+  animation: draw .6s ease .1s both;
+}
+
+.errorMark {
+  background: rgba(248, 113, 113, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  animation: fadeUp .35s ease both;
+}
+
+.errorMark svg {
+  width: 34px;
+  height: 34px;
+  stroke: white;
+  stroke-width: 2.4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- BUTTONS ---------- */
+.btnRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn,
+.ghostBtn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .05s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+  will-change: transform;
+}
+
+.primaryBtn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.82));
+  color: #0b3b52;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.primaryBtn:hover { transform: translateY(-1px); }
+.primaryBtn:active { transform: translateY(0); }
+.primaryBtn:disabled { opacity: .65; cursor: not-allowed; }
+
+.ghostBtn {
+  background: transparent;
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ghostBtn:hover { background: rgba(255, 255, 255, 0.08); }
+.ghostBtn:active { transform: translateY(0); }
+
+/* ---------- FOOTER ---------- */
+.footer {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* =========================
+   ANIMATIONS
+   ========================= */
+@keyframes floatBg {
+  0%   { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(-12px) scale(1.02); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.25); }
+  to   { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+}
+
+@keyframes draw {
+  from { stroke-dasharray: 0 60; }
+  to   { stroke-dasharray: 60 0; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to   { opacity: 1; transform: translateY(2px) scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   ACCESSIBILITY
+   ========================= */
+@media (prefers-reduced-motion: reduce) {
+  .bg,
+  .spinner,
+  .successMark svg {
+    animation: none !important;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  .card {
+    padding: 22px 18px 14px;
+    border-radius: 18px;
+  }
+  .title { font-size: 20px; }
+  .subtitle { font-size: 13px; }
+  .content { min-height: 180px; }
+  .spinner { width: 50px; height: 50px; }
+  .successMark, .errorMark { width: 60px; height: 60px; }
+  .successMark svg, .errorMark svg { width: 30px; height: 30px; }
+}
+
+@media (max-width: 420px) {
+  .page { padding: 16px; }
+  .card { padding: 18px 14px 12px; }
+  .btnRow { gap: 8px; }
+  .primaryBtn, .ghostBtn { padding: 9px 12px; font-size: 14px; }
+  .title { font-size: 19px; }
+  .statusText { font-size: 15px; }
+}

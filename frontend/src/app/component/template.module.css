@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+
+.wrapper {
+  font-family: 'Prompt', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f6f6f9;
+}
+
+/* Header */
+.header {
+  position: fixed;       
+  top: 0;                    
+  left: 0;
+  width: 100%;              
+  background: linear-gradient(90deg, #000000, #3533cd);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  z-index: 1000;           
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logoText {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+
+.bar {
+  width: 24px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 85px; /* ความสูงของ header (ประมาณ 60-80px) */
+  bottom: 40px; /* ความสูงของ footer (ประมาณ 48px) */
+  left: 0;
+  width: 65px;
+  background-color: #0f1a38;
+  color: white;
+  padding: 30px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+  z-index: 999;
+  transition: width 0.3s ease;
+
+}
+
+
+.sidebar:hover {
+  width: 220px;
+}
+
+.sidebar:hover p {
+  display: block;
+}
+
+.sidebar a svg {
+  min-width: 24px;
+  margin: 3px 0;
+}
+
+.sidebar a p {
+  display: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar:hover a p {
+  display: block;
+  margin: 0;
+}
+
+.profileSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+.profileSection img {
+  width: 40px;
+  height: 40px;
+}
+
+.profileImage {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.iconCircle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #ffffff22;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+.user {
+  border-top: 1px solid #ffffff33;
+  gap: 8px;
+  width: 100%;
+}
+
+.userName {
+  font-size: 16px;
+  padding-top: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+.userName {
+  visibility: hidden;
+}
+
+.sidebar:hover .userName {
+  visibility: visible;
+}
+
+
+
+/* navLinks */
+.navLinks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.navBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.navLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  width: fit-content;
+  gap: 8px;
+  font-size: 15px;
+  padding: 8px 10px;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sidebar:hover .navLinks a {
+  width: 100%;
+}
+
+.navLinks a:hover {
+  background-color: #1d2b50;
+}
+
+/* Main content */
+.mainContent {
+  flex: 1;
+  margin-top: 60px;
+  padding: 24px;
+}
+
+
+/* Footer */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #000000, #3533cd);
+  text-align: center;
+  font-size: 14px;
+  color: #ffffff;
+  z-index: 100;
+}
+
+
+/* Breakpoint: หน้าจอเล็กกว่า 768px (เช่น มือถือ) */
+@media (max-width: 767px) {
+
+  .header {
+    flex-direction: column;
+    /* padding: 16px 20px; */
+    align-items: flex-start;
+  }
+
+  .logoText {
+    font-size: 16px;
+  }
+
+
+  .mainContent {
+    margin-top: 100px;
+    /* padding: 16px; */
+  }
+
+  .footer {
+    font-size: 12px;
+    /* padding: 10px; */
+  }
+}
+/* ปุ่มแฮมเบอร์เกอร์ (มือถือ) */
+.menuButton {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: white;
+  z-index: 1001;
+  display: none;
+}
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3); /* มืดบางๆ */
+  z-index: 998; /* น้อยกว่า sidebar (999) */
+  display: none;
+}
+/* ปรับ Sidebar ให้รองรับมือถือ (Slide-in ด้านขวา) */
+@media screen and (max-width: 1024px) {
+  .menuButton {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 85px;
+    bottom: 38px;
+    right: -100%;
+    left: auto;
+    width: 220px;
+    height: auto;
+    max-height: calc(100vh - 122px); /* ✅ รองรับ landscape */
+    overflow-y: auto;
+    padding: 50px 20px;
+    border-radius: 0;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    transition: right 0.3s ease-in-out;
+  }
+
+  .sidebar.open {
+    right: 0;
+  }
+
+  .sidebar a p,
+  .userName {
+    display: block !important;
+    visibility: visible !important;
+  }
+   .overlay {
+    display: block;
+  }
+}

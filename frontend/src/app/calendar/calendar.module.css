@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+
+.calendarWrapper {
+  font-family: 'Prompt', sans-serif;
+  background-color: #e2e2e2;
+  border-radius: 20px;
+  padding: 30px 40px;
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+  color: #393d55;
+  margin: 0 auto;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.monthSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  position: relative;
+}
+
+.dropdownToggle {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #393d55;
+  padding: 0;
+  margin-left: 6px;
+  font-family: 'Prompt', sans-serif;
+}
+
+.navButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.navButtons button {
+  background-color: #393d55;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-family: 'Prompt', sans-serif;
+}
+
+.navButtons button:hover {
+  background-color: #606688;
+}
+
+.yearDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  background-color: #e2e2e2;
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-height: 540px;
+  width: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.yearOption {
+  text-align: center;
+  padding: 6px 0;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #393d55;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.yearOption:hover {
+  background-color: #d0d0d0;
+}
+
+.yearSelected {
+  background-color: #56b5f6;
+  color: #fff;
+}
+
+.loadingText {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #606688;
+  text-align: center;
+}
+
+.dayLabels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #393d55;
+  font-weight: 600;
+}
+
+.dayLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dayGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+.dayCell {
+  position: relative;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: #393d55;
+  font-family: 'Prompt', sans-serif;
+  width: 44px;
+  height: 80px;
+  border-radius: 40px;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+
+.dayCell:hover {
+  background-color: rgba(86, 181, 246, 0.18);
+}
+
+.dayCell:disabled {
+  cursor: not-allowed;
+}
+
+.dayNumber {
+  position: relative;
+  z-index: 2;
+}
+
+.today {
+  background-color: #56b5f6;
+  color: white;
+}
+
+.today:hover {
+  background-color: #56b5f6;
+}
+
+/* วันย้อนหลัง */
+.pastDay {
+  color: #a0a0a0;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pastDay:hover {
+  background-color: transparent;
+}
+
+/* วันเต็ม */
+.fullDay {
+  color: #9ca3af;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.fullDay:hover {
+  background-color: transparent;
+}
+
+/* ถ้าวันนี้เป็นวันที่เลือกได้ ให้สีวันนี้ชัดกว่า past/full */
+.today.pastDay,
+.today.fullDay {
+  background-color: #d1d5db;
+  color: #ffffff;
+}
+
+.statusDot {
+  position: absolute;
+  bottom: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+.greenDot {
+  background-color: #22c55e;
+}
+
+.yellowDot {
+  background-color: #facc15;
+}
+
+.redDot {
+  background-color: #ef4444;
+}
+
+.legend {
+  margin-top: 20px;
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+  align-items: center;
+  justify-content: center;
+  color: #393d55;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.availableDot {
+  background-color: #22c55e;
+}
+
+.almostFullDot {
+  background-color: #facc15;
+}
+
+.fullDot {
+  background-color: #ef4444;
+}
+
+.empty {
+  background: transparent;
+  cursor: default;
+}
+
+@media (max-width: 767px) {
+  .calendarWrapper {
+    padding: 20px 16px;
+    max-width: 100%;
+  }
+
+  .headerRow {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .monthSection {
+    font-size: 18px;
+    gap: 6px;
+  }
+
+  .dropdownToggle {
+    font-size: 18px;
+  }
+
+  .navButtons {
+    gap: 6px;
+  }
+
+  .navButtons button {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+
+  .dayLabels {
+    font-size: 16px;
+    gap: 6px;
+  }
+
+  .dayGrid {
+    gap: 8px;
+  }
+
+  .dayCell {
+    width: 34px;
+    height: 60px;
+    border-radius: 40px;
+    font-size: 14px;
+  }
+
+  .statusDot {
+    bottom: 7px;
+    width: 6px;
+    height: 6px;
+  }
+
+  .legend {
+    margin-top: 16px;
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  .yearDropdown {
+    width: 260px;
+    padding: 12px;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .yearOption {
+    font-size: 14px;
+    padding: 4px 0;
+  }
+}

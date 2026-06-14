@@ -1,0 +1,188 @@
+/* ===== Layout หลัก ===== */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: 93px;
+  /* header */
+  padding-bottom: 42px;
+  /* footer */
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.main {
+  display: flex;
+  gap: 40px;
+  padding: 20px 10px 0px 100px;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* ===== แบ่งฝั่งหลัก ซ้าย/ขวา เท่ากัน ===== */
+.leftPanel {
+  flex: 0.6;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+.profileContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 12px;
+}
+
+.profileImage {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #e0e0e0;
+}
+
+.profileIcon {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background-color: #e6e6e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #ccc;
+}
+
+.patientId {
+  background-color: #2f86a5;
+  color: #ffffff;
+  font-size: 16px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.editProfileButton {
+  margin-top: 12px;
+  background-color: #fcac02;
+  color: white;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.editProfileButton:hover {
+  background-color: #f8eb33;
+}
+.readOnlyText {
+  background-color: transparent;
+  border: none;
+  padding: 6px 8px;
+  font-size: 16px;
+  color: #555;
+}
+
+
+.rightPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* ===== ขวาย่อย: แบ่งซ้ายขวาย่อยใน .rightPanel ===== */
+.rightPanel {
+  flex-direction: row;
+  gap: 30px;
+  padding: 30px 20px;
+  border-radius: 12px;
+}
+
+.rightLeft,
+.rightRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  
+}
+.infoGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: 16px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.infoGroup div {
+  word-break: break-word;
+}
+
+.infoGroup strong {
+  color: #2f86a5;
+  font-weight: 600;
+}
+
+
+/* ===== หัวข้อย่อยในแต่ละฝั่ง ===== */
+.headerRow {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: 600;
+  color: #393d55;
+  margin: 0;
+}
+
+.subHeading {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2f86a5;
+  margin-bottom: 10px;
+}
+
+/* ===== Responsive: มือถือ ===== */
+@media (max-width: 767px) {
+  .main {
+    flex-direction: column;
+    padding: 20px 20px 60px;
+    gap: 20px;
+  }
+
+  .leftPanel,
+  .rightPanel {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .rightPanel {
+    flex-direction: column;
+    padding: 0;
+    gap: 20px;
+  }
+
+  .rightLeft,
+  .rightRight {
+    width: 100%;
+  }
+
+  .heading {
+    font-size: 20px;
+  }
+}
